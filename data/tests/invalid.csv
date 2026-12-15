@@ -1,0 +1,9 @@
+service_id,name,duration_min,price,available_slot
+TEST-0001,Sample A,60,200,09:00
+TEST-0002,Sample B,45,-50,11:00
+TEST-0003,Sample C,0,150,15:30
+TEST-0004,Sample A,30,120,25:99
+TEST-0005,,40,100,11:00
+TEST-0006,Sample B,abc,100,09:00
+TEST-0007,Sample C,50,,15:30
+TEST-0001,Sample A,35,110,11:00

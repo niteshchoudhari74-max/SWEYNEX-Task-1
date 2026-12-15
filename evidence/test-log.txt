@@ -1,0 +1,25 @@
+SWYNEX Task 1 - validation run 2026-12-15T07:12:57.137Z
+Runner: Node v22.23.5 | functions loaded from script.js
+
+[PASS] T01 Normal input
+   observed: 24 read, 24 valid, 0 rejected; first/last record intact: true
+[PASS] T02 Missing or empty input
+   observed: header-only: 0 rows, 0 valid; empty string: 0 rows, headers=0, no crash
+[PASS] T03 Constraint violation
+   observed: 8 read, 1 valid, 7 rejected -> line 3: price -50 is negative | line 4: duration_min 0 is outside 1-480 | line 5: available_slot '25:99' is not a valid HH:MM time | line 6: name is missing | line 7: duration_min 'abc' is not a whole positive number | line 8: price is missing | line 9: service_id 'TEST-0001' is a duplicate of line 2
+
+--- Extra checks (search, filter, booking form) ---
+[PASS] Search 'sample a' (6 results)
+[PASS] Search '0007' (1 result)
+[PASS] Filter slot 09:00 (4 results)
+[PASS] Filter Sample B and max price 200 (4 results)
+[PASS] Filter max duration 20 (3 results)
+[PASS] Search with no match (0 results, no crash)
+[PASS] Sort price low to high (first 81, last 433)
+[PASS] Booking form: valid input (no errors)
+[PASS] Booking form: invalid input (service, name, email, date flagged)
+
+Wrote output/processed-data.csv (24 rows)
+Wrote validation-results.csv
+
+Summary: 3/3 validation cases passed, 9/9 extra checks passed

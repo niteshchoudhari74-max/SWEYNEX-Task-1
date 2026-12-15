@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulated service booking website - SWYNEX Internship Task 1 (fictional practice project).">
+  <title>BookIt Services | SWYNEX Task 1</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231d6ae5%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Arial%27%3EB%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#services">Skip to services</a>
+
+  <!-- ========== HEADER / NAVIGATION ========== -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#home" class="brand" aria-label="BookIt Services home">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span class="brand-name">BookIt <span>Services</span></span>
+      </a>
+
+      <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="main-nav">
+        <span class="sr-only">Toggle navigation menu</span>
+        <span class="bar" aria-hidden="true"></span>
+        <span class="bar" aria-hidden="true"></span>
+        <span class="bar" aria-hidden="true"></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#booking">Book Now</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- ========== HERO ========== -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Fictional practice project</p>
+        <h1>Book your service in a few simple steps</h1>
+        <p class="hero-text">
+          Browse <strong id="hero-count">24</strong> sample services, compare price and duration,
+          pick an available time slot and send a booking request.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#services">Browse services</a>
+          <a class="btn btn-light" href="#booking">Go to booking form</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SERVICES ========== -->
+    <section id="services" class="section" aria-labelledby="services-title">
+      <div class="container">
+        <h2 id="services-title">Available services</h2>
+        <p class="section-sub" id="data-source-note">Loading data…</p>
+
+        <!-- Data issues (invalid records are reported, never hidden) -->
+        <div id="data-issues" class="notice notice-warn" role="status" hidden></div>
+
+        <!-- Search + filters -->
+        <form id="filter-form" class="filters" role="search" aria-label="Search and filter services" novalidate>
+          <div class="field field-wide">
+            <label for="search">Search</label>
+            <input type="search" id="search" placeholder="Name, service ID or slot, e.g. Sample A, 0007, 15:30" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="filter-name">Name</label>
+            <select id="filter-name"><option value="">All names</option></select>
+          </div>
+          <div class="field">
+            <label for="filter-slot">Time slot</label>
+            <select id="filter-slot"><option value="">All slots</option></select>
+          </div>
+          <div class="field">
+            <label for="filter-price">Max price</label>
+            <input type="number" id="filter-price" min="0" step="1" inputmode="numeric" placeholder="e.g. 250">
+          </div>
+          <div class="field">
+            <label for="filter-duration">Max duration (min)</label>
+            <input type="number" id="filter-duration" min="0" step="1" inputmode="numeric" placeholder="e.g. 60">
+          </div>
+          <div class="field">
+            <label for="sort-by">Sort by</label>
+            <select id="sort-by">
+              <option value="id">Service ID</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="duration-asc">Duration: short to long</option>
+              <option value="duration-desc">Duration: long to short</option>
+            </select>
+          </div>
+          <div class="field field-actions">
+            <button type="button" id="reset-filters" class="btn btn-outline">Reset</button>
+          </div>
+        </form>
+
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+
+        <!-- Cards are inserted here by script.js -->
+        <div id="service-list" class="card-grid" aria-live="polite"></div>
+
+        <!-- Empty / error state -->
+        <div id="empty-state" class="empty-state" role="alert" hidden>
+          <h3 id="empty-title">No services found</h3>
+          <p id="empty-message"></p>
+          <div id="file-fallback" hidden>
+            <label for="csv-file" class="btn btn-outline">Choose practice-data.csv manually</label>
+            <input type="file" id="csv-file" accept=".csv,text/csv" class="sr-only">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== BOOKING ========== -->
+    <section id="booking" class="section section-alt" aria-labelledby="booking-title">
+      <div class="container booking-wrap">
+        <div class="booking-intro">
+          <h2 id="booking-title">Book a service</h2>
+          <p>
+            Choose a service, then enter your details. This is a simulation: nothing is sent or stored.
+            Please use <strong>made-up</strong> details only.
+          </p>
+          <div id="booking-summary" class="summary-box" aria-live="polite">
+            <h3>Selected service</h3>
+            <p id="summary-text">No service selected yet.</p>
+          </div>
+        </div>
+
+        <form id="booking-form" class="booking-form" novalidate>
+          <div class="field">
+            <label for="book-service">Service <span class="req" aria-hidden="true">*</span></label>
+            <select id="book-service" required aria-describedby="err-service">
+              <option value="">Select a service</option>
+            </select>
+            <p class="error" id="err-service" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="book-name">Full name <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="book-name" autocomplete="off" required aria-describedby="err-name">
+            <p class="error" id="err-name" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="book-email">Email <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="book-email" autocomplete="off" placeholder="name@example.com" required aria-describedby="err-email">
+            <p class="error" id="err-email" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="book-date">Preferred date <span class="req" aria-hidden="true">*</span></label>
+            <input type="date" id="book-date" required aria-describedby="err-date">
+            <p class="error" id="err-date" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="book-slot">Time slot</label>
+            <input type="text" id="book-slot" readonly aria-describedby="hint-slot" value="">
+            <p class="hint" id="hint-slot">Set automatically from the selected service.</p>
+          </div>
+
+          <div class="field">
+            <label for="book-notes">Notes (optional)</label>
+            <textarea id="book-notes" rows="3" maxlength="200"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Confirm booking</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========== CONFIRMATION (shown after a valid submit) ========== -->
+    <section id="confirmation" class="section" aria-labelledby="confirm-title" hidden>
+      <div class="container">
+        <div class="confirm-card" tabindex="-1" id="confirm-card">
+          <div class="confirm-icon" aria-hidden="true">✓</div>
+          <h2 id="confirm-title">Booking confirmed (simulation)</h2>
+          <dl class="confirm-list" id="confirm-details"></dl>
+          <p class="hint">This is a practice booking. No data was sent or saved.</p>
+          <button type="button" id="new-booking" class="btn btn-primary">Make another booking</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section id="about" class="section section-alt" aria-labelledby="about-title">
+      <div class="container about">
+        <h2 id="about-title">About this project</h2>
+        <p>
+          This website is a <strong>fictional practice project</strong> built for SWYNEX Technologies
+          Web Development Internship, Task 1 (Build Responsive Pages). All services come from the supplied
+          synthetic file <code>practice-data.csv</code>. Names such as "Sample A" are placeholders, not real businesses.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>BookIt Services</strong> – simulated booking site</p>
+      <p>SWYNEX Technologies Web Development Internship · Task 1 · Synthetic data only</p>
+      <p class="footer-small">No real customers, payments or accounts are involved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
